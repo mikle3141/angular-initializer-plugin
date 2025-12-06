@@ -1,0 +1,32 @@
+<idea-plugin>
+    <id>com.yourcompany.angular-initializer</id>
+    <name>Angular Project Initializer</name>
+    <version>1.0</version>
+    <vendor email="support@yourcompany.com" url="http://www.yourcompany.com">YourCompany</vendor>
+
+    <description><![CDATA[
+        Plugin for initializing Angular projects in IntelliJ IDEA.
+    ]]></description>
+
+    <change-notes><![CDATA[
+        Initial version of Angular Project Initializer.
+    ]]></change-notes>
+
+    <idea-version since-build="203.0"/>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.lang</depends>
+    <depends>com.intellij.modules.java</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <moduleType id="ANGULAR_MODULE" implementationClass="com.yourcompany.angularplugin.AngularModuleBuilder"/>
+        <projectTemplateFactory implementation="com.yourcompany.angularplugin.AngularModuleBuilderFactory"/>
+    </extensions>
+
+    <actions>
+        <action id="Angular.NewProject" class="com.yourcompany.angularplugin.actions.CreateAngularProjectAction"
+                text="New Angular Project" description="Create new Angular project">
+            <add-to-group group-id="NewGroup" anchor="after" relative-to-action="NewProject"/>
+        </action>
+    </actions>
+</idea-plugin>
