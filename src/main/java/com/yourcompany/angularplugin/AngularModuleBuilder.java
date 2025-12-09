@@ -8,6 +8,7 @@ import com.intellij.openapi.options.ConfigurationException;
 import com.intellij.openapi.roots.ModifiableRootModel;
 import com.intellij.openapi.util.io.FileUtil;
 import com.intellij.openapi.vfs.VirtualFile;
+import com.intellij.openapi.Disposable;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -103,7 +104,7 @@ public class AngularModuleBuilder extends ModuleBuilder {
             "    \"typescript\": \"~5.1.0\"\n" +
             "  }\n" +
             "}",
-            getModuleName(),
+            getName(),
             angularVersion, angularVersion, angularVersion, angularVersion,
             angularVersion, angularVersion, angularVersion, angularVersion,
             angularVersion, angularVersion, angularVersion
@@ -148,7 +149,7 @@ public class AngularModuleBuilder extends ModuleBuilder {
             "    }\n" +
             "  }\n" +
             "}",
-            getModuleName(), getModuleName(), styleFormat
+            getName(), getName(), styleFormat
         );
         
         writeFile(root, "angular.json", angularJson);
@@ -222,7 +223,7 @@ public class AngularModuleBuilder extends ModuleBuilder {
             "  styleUrls: ['./app.component." + styleFormat + "']\n" +
             "})\n" +
             "export class AppComponent {\n" +
-            "  title = '" + getModuleName() + "';\n" +
+            "  title = '" + getName() + "';\n" +
             "}";
         writeFile(appDir, "app.component.ts", appComponent);
         
@@ -261,7 +262,7 @@ public class AngularModuleBuilder extends ModuleBuilder {
             "<html lang=\"en\">\n" +
             "<head>\n" +
             "  <meta charset=\"utf-8\">\n" +
-            "  <title>" + getModuleName() + "</title>\n" +
+            "  <title>" + getName() + "</title>\n" +
             "  <base href=\"/\">\n" +
             "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n" +
             "  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n" +

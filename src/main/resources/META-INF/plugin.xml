@@ -23,10 +23,4 @@
         <projectTemplateFactory implementation="com.yourcompany.angularplugin.AngularModuleBuilderFactory"/>
     </extensions>
 
-    <actions>
-        <action id="Angular.NewProject" class="com.yourcompany.angularplugin.actions.CreateAngularProjectAction"
-                text="New Angular Project" description="Create new Angular project">
-            <add-to-group group-id="NewGroup" anchor="after" relative-to-action="NewProject"/>
-        </action>
-    </actions>
 </idea-plugin>

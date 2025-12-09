@@ -13,6 +13,7 @@ repositories {
 intellij {
     version.set("2022.3.3")
     type.set("IC") // Community Edition
+    plugins.set(listOf("java"))
 }
 
 tasks {

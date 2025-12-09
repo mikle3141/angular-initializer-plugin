@@ -1,21 +1,20 @@
 package com.yourcompany.angularplugin;
 
 import com.intellij.ide.util.projectWizard.ModuleBuilder;
-import com.intellij.ide.util.projectWizard.ProjectTemplate;
-import com.intellij.ide.util.projectWizard.ProjectTemplateFactory;
 import com.intellij.ide.util.projectWizard.WizardContext;
-import com.intellij.openapi.extensions.ExtensionPointName;
 import com.intellij.platform.ProjectTemplate;
+import com.intellij.platform.templates.BuilderBasedTemplate;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public class AngularModuleBuilderFactory extends ProjectTemplateFactory {
+import javax.swing.*;
+
+public class AngularModuleBuilderFactory {
     
     @NotNull
-    @Override
-    public ProjectTemplate[] createTemplates(@Nullable String group, WizardContext context) {
+    public ProjectTemplate[] createTemplates(@Nullable String group, @NotNull WizardContext context) {
         return new ProjectTemplate[]{
-            new ProjectTemplate() {
+            new BuilderBasedTemplate(new AngularModuleBuilder()) {
                 @NotNull
                 @Override
                 public String getName() {
@@ -28,10 +27,10 @@ public class AngularModuleBuilderFactory extends ProjectTemplateFactory {
                     return "Create a new Angular project with TypeScript";
                 }
 
-                @NotNull
+                @Nullable
                 @Override
-                public ModuleBuilder createModuleBuilder() {
-                    return new AngularModuleBuilder();
+                public Icon getIcon() {
+                    return null;
                 }
             }
         };

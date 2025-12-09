@@ -35,6 +35,6 @@ public class AngularModuleType extends ModuleType<AngularModuleBuilder> {
     @Override
     public Icon getNodeIcon(boolean isOpened) {
         // You can provide an icon here
-        return super.getNodeIcon(isOpened);
+        return null;
     }
 }
